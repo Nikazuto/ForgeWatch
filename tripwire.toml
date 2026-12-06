@@ -1,0 +1,20 @@
+# tripwire.toml -- tripwire develops tripwire.
+
+[settings]
+debounce_ms = 150   # wait this long after the last change before (re)starting
+grace_ms    = 2000  # SIGTERM -> SIGKILL delay when cancelling a run
+history     = 50    # runs kept in the TUI
+# ignore = [...]    # replaces the defaults (.git, target, node_modules, *.swp, *~)
+
+[[task]]
+name  = "check"
+watch = ["src/**/*.rs", "Cargo.toml"]
+steps = ["cargo clippy --all-targets", "cargo test"]
+run_on_start = true
+
+[[task]]
+name  = "docs"
+watch = ["**/*.md"]
+ignore = ["CHANGELOG.md"]
+steps = ["echo \"changed: $TRIPWIRE_FILES\""]
+env   = { NO_COLOR = "1" }

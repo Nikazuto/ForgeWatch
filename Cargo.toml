@@ -1,0 +1,27 @@
+[package]
+name = "tripwire"
+version = "0.1.0"
+edition = "2021"
+description = "File-watching task runner: TOML config, globs, cancel-on-change, TUI run history"
+
+[[bin]]
+name = "trip"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.27"
+globset = "0.4"
+libc = "0.2"
+notify = "6"
+ratatui = "0.26"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "sync", "time", "io-util", "signal"] }
+tokio-util = "0.7"
+toml = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
